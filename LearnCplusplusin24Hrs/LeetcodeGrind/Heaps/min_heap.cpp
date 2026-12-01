@@ -5,7 +5,7 @@
     RULES for min_heap:
     • Rule of pop_heap: Always pair pop_heap(...) with items.pop_back().
     • Rule of push_heap: Always pair items.push_back(...) with push_heap(...).
-    • Rule of Comparators: If you use greater<int>() in make_heap, you must include greater<int>() as the 3rd argument in is_heap, push_heap, pop_heap, and sort_heap. 
+    • Rule of Comparators: If you use greater<int>() in make_heap, you must include greater<int>() as the 3rd argument in is_heap, push_heap, pop_heap, and sort_heap.
         If you omit it in even one place, C++ defaults back to < (Max-Heap) and corrupts your data order.
 
 */
@@ -31,6 +31,23 @@ int main()
         minheap.push(arr[i]);
         cout << "pushed " << arr[i] << endl;
     }
+
+    // Remove the smallest element
+    minheap.pop();
+
+    cout << "After pop, top: " << minheap.top() << '\n';
+
+    // Traverse heap by repeatedly removing its top
+    cout << "Heap elements: ";
+
+    while (!minheap.empty())
+    {
+        cout << minheap.top() << " ";
+        minheap.pop();
+    }
+
+    cout <<endl<<"----------------------------------------------------------"<<endl<< "End of Example 1. Using Priority Queue" 
+    <<endl<<"Next Example uses make_heap() to heapify"<< endl<<"----------------------------------------------------------"<<endl;
 
     // 2. MIN_HEAP using vector + <algorithm> heap functions
     // we can also make heap using heapify equivalent i.e. make_heap in C++;
@@ -81,10 +98,10 @@ int main()
     while (!items.empty())
     {
         cout << items.front() << " ";
-        pop_heap(items.begin(), items.end(), greater<int>());   // moves min element to the back maintaining min_heap property
-        items.pop_back();                                       // actually remove the popped item
+        pop_heap(items.begin(), items.end(), greater<int>()); // moves min element to the back maintaining min_heap property
+        items.pop_back();                                     // actually remove the popped item
     }
-    cout<<endl;
+    cout << endl;
 
     return 0;
 }
@@ -96,6 +113,12 @@ Output:
     pushed 50
     pushed 20
     pushed 30
+    After pop, top: 20
+    Heap elements: 20 30 40 50 
+    ----------------------------------------------------------
+    End of Example 1. Using Priority Queue
+    Next Example uses make_heap() to heapify
+    ----------------------------------------------------------
 
     Is heap initialy? false
 
@@ -108,4 +131,3 @@ Output:
     Popping min-heap elements(ASC): 50 100 200 310 400 500 
 
 */
-
