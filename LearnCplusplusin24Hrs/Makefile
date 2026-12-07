@@ -23,6 +23,7 @@ FILES = $(ASM_DIR)/BoxMaker.S $(EXEC_DIR)/BoxMaker $(ASM_DIR)/BoxMakerdemangled.
 		$(EXEC_DIR)/A.Bari.380.LetsCodeGraphDFSandBFS $(ASM_DIR)/A.Bari.380.LetsCodeGraphDFSandBFS.S \
 		$(EXEC_DIR)/LC.1971.FindifPathExistsinGraph $(ASM_DIR)/LC.1971.FindifPathExistsinGraph.S \
 		$(EXEC_DIR)/LC.200.NumberOfIslands $(ASM_DIR)/LC.200.NumberOfIslands.S \
+		$(EXEC_DIR)/kruskals_algo \
 
 # The .DELETE_ON_ERROR: target tells Make to delete the target files if the recipe fails ensuring that we don't end up with partial or corrupted files
 .DELETE_ON_ERROR:
@@ -358,6 +359,10 @@ $(EXEC_DIR)/LC.1971.FindifPathExistsinGraph: LeetcodeGrind/Graphs/LC.1971.Findif
 	g++ -std=c++14 -g "$<" -o "$@"
 
 $(EXEC_DIR)/LC.200.NumberOfIslands: LeetcodeGrind/Graphs/LC.200.NumberOfIslands.cpp | $(EXEC_DIR)
+	g++ -std=c++20 -g "$<" -o "$@"
+
+
+$(EXEC_DIR)/kruskals_algo: LeetcodeGrind/Heaps/kruskals_algo.cpp | $(EXEC_DIR)
 	g++ -std=c++20 -g "$<" -o "$@"
 
 
